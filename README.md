@@ -63,23 +63,40 @@ Using SQL queries, aggregations, joins, window functions, CTEs, and views, this 
 
 ## 🔄 Data Workflow & Architecture
 
-The project follows a structured data analysis workflow.
+The project follows a structured SQL data exploration and analysis workflow.
 
 ```mermaid
 flowchart TD
-    A["📁 Raw CSV Datasets"] --> B["📥 Data Import"]
-    B --> C[("🗄️ MySQL Database")]
-    C --> D["🔍 SQL Data Exploration"]
-    D --> E["🧹 Data Filtering & Transformation"]
-    E --> F["📊 Analytical Queries"]
-    F --> G["📈 Insights & Findings"]
-    G --> H["📊 Future BI Dashboard"]
+    A["COVID Deaths CSV"] --> C[("MySQL Database")]
+    B["COVID Vaccinations CSV"] --> C
 
-    style A fill:#263238,color:#fff
-    style C fill:#1565C0,color:#fff
-    style F fill:#00897B,color:#fff
-    style G fill:#2E7D32,color:#fff
-```
+    C --> D["Data Exploration"]
+
+    D --> E["Country-wise Analysis"]
+    D --> F["Continent-wise Analysis"]
+    D --> G["Global Analysis"]
+
+    C --> H["JOIN + Window Functions"]
+
+    H --> I["CTE"]
+    H --> J["Temporary Table"]
+    H --> K["SQL View"]
+
+    I --> L["Vaccination Insights"]
+    J --> L
+    K --> M["Power BI / Tableau"]
+
+    classDef source fill:#073763,stroke:#1e6091,color:#bde0fe
+    classDef database fill:#073763,stroke:#1e6091,color:#bde0fe
+    classDef analysis fill:#073763,stroke:#1e6091,color:#bde0fe
+    classDef advanced fill:#073763,stroke:#1e6091,color:#bde0fe
+
+    class A,B source
+    class C database
+    class D,E,F,G analysis
+    class H,I,J,K,L,M advanced
+
+    linkStyle default stroke:#94a3b8,stroke-width:1px
 
 ### Workflow Steps
 
